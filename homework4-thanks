@@ -1,0 +1,31 @@
+ <!DOCTYPE html>
+ <!-- 
+    Name: Kathleen Martinez
+    File: homework3-thanks.html
+    Date Created: 2025-11-11
+    Date Updated: 2025-11-14
+    Purpose: Thank you for submitting page
+-->
+<html>
+    <head>
+        <title> 
+            Kathleen's Homework 3 Thank You page
+        </title>
+        <link rel="stylesheet" href="homework3.css">
+    </head>
+    <body>
+        <center>
+            <h1>
+             Thank you for your submission.
+            </h1>
+            <p>
+                We will be in contact with you soon.
+                <br>
+                Thank you for your patience.
+            </p>
+            <form action="homework3.html">
+                <input type="submit" value="Go Back">
+            </form>
+        </center>
+    </body>
+</html>
