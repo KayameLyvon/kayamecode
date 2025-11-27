@@ -1,0 +1,755 @@
+ <!DOCTYPE html>
+ <!--
+    Name: Kathleen Martinez
+    File: homework3.html 
+    Date Created:2025-11-11
+    Date Updated: 2025-11-14
+    Version: 1.1
+    Description: MIS 3371 homework 3 ... validating data with JavaScript
+-->
+
+<head>
+    <title>
+        Kathleen's Homework 3
+    </title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="homework3.css">
+</head>
+<body>
+    <div id="header">
+        <table width="100%">
+            <tr>
+                <td>
+                    <img id="healthlogo" 
+                    width="50%"
+                    src="healthlogo.jpg"
+                    alt="Red heart with a white heart rate line inside.">
+                </td>
+                <td valign="top">
+                    Houston Healthcare Services
+                </td>
+                <td valign="bottom" align="right">
+                    Today's Date: 
+                    <span id="today"> </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <hr> 
+    <div id="body">
+        <form name="registrationform" id="regform" onreset="removedata1()" action="homework3-thanks.html">
+        <table class="form">
+             <tr class="form">
+                <th class="form" colspan="3">
+                    Registration Form
+                </th>
+            </tr>
+
+            <div id="patientinfo">
+
+            <tr class="form">
+                <td>
+                    <label for="firstname">
+                        First 
+                    </label>
+                    <label for="middleinitial">
+                        M.I.
+                    </label>
+                    <label for="lastname">
+                        Last Name 
+                    </label>
+                </td>
+
+                <td>
+                    <input type="text"
+                        size="25"
+                        maxlength="30"
+                        minlength="2"
+                        id="firstname"
+                        required 
+                        placeholder="(required)"
+                        pattern="[A-Z^a-z-' ^~]{2,}"
+                        oninvalid="this.setCustomValidity('First Name is not valid.')"
+                        oninput="this.setCustomValidity('')"
+                        onblur="checkfirstname()"
+                        title="Minimum 2 characters; only letters, spaces, and ' allowed.">
+               
+                    <input type="text"
+                        size="1"
+                        pattern="[A-Z^a-z ]{0,}"
+                        name="middleinitial"
+                        maxlength="1"
+                        id="middleinitial"
+                        onblur="checkmiddle()"
+                        oninput="this.setCustomValidity('')"
+                        placeholder="A">
+              
+                    <input type="text"
+                        size="20"
+                        maxlength="30"
+                        minlength="2"
+                        required
+                        id="lastname"
+                        placeholder="(required)"
+                        pattern="[A-Z^a-z-'^2-5 ^~]{2,}"
+                        oninput="checklastname()"
+                        onblur="checklastname()"
+                        title="Minimum 2 characters; only letters, spaces, ' , and numbers 2-5 allowed.">
+                </td>
+                <td> <span id="name_message"> </span> </td>
+            </tr>
+
+            <tr class="form">
+                <td>
+                    <label for="dob">
+                        Date of Birth
+                    </label>
+                </td>
+
+                <td>
+                    <input type="date"
+                        id="dob"
+                        name="dob"
+                        onblur="checkdob()"
+                        oninput="checkdob()"
+                        min="1900-01-01"
+                        max="2025-12-31">
+                </td>
+                <td><span id="dob_message"> </span></td>
+            </tr>
+
+            <tr class="form">
+                <td>
+                    <label for="socsec">
+                        Social Security Number 
+                    </label>
+                </td>
+
+                <td>
+                    <input type="password"
+                        id="socsec"
+                        name="socsec"
+                        required
+                        oninput="format_ssn()"
+                        onblur="format_ssn(this)"
+                        maxlength="11"
+                        minlength="2">
+                </td>
+                <span id="socsec"> </span>
+            </tr>
+            </div>
+
+            <div id="contactinfo">
+                <th class="form" colspan="3">
+                    Contact Information
+                </th>
+
+                <tr class="form">
+                    <td>
+                        <label for="email">
+                            E-Mail Address
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="email"
+                            placeholder="name@email.com"
+                            required
+                            oninput="checkemail()"
+                            onblur="checkemail()"
+                            title="Please enter a valid email."
+                            maxlength="40">
+                    </td>
+                    <span id="email"></span>
+                </tr>
+
+                <tr class="form">
+                    <td>
+                        <label for="phone">
+                            Phone Number
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="text"
+                            size="13"
+                            maxlength="14"
+                            id="phone"
+                            name="phone"
+                            onblur="checkphone()"
+                            oninput="checkphone()"
+                            title="Enter numbers only please."
+                            placeholder="(123) 456-7890">
+                        <span id="phone_text"> </span>
+                    </td>
+                </tr>
+
+                <tr class="form">
+                    <th class="form" colspan="3">
+                        Address
+                    </th>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="address1">
+                                Address Line 1
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                minlength="2"
+                                maxlength="30"
+                                id="address1"
+                                name="address1"
+                                onblur="checkaddr1()"
+                                oninput="checkaddr1()"
+                                placeholder="8888 Example Dr"
+                                title="Please enter your address."
+                                size="20"
+                                required>
+                        </td>
+                        <td><span id="address1_message"> </span></td>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="address2">
+                                Address Line 2
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                minlength="2"
+                                maxlength="30"
+                                id="address2"
+                                name="address2"
+                                placeholder="(Apt 5)"
+                                title="Enter your apartment number or extended address."
+                                size="20">
+                        </td>
+                        <span id="address2"> </span>
+                    </tr>
+                    
+                    <tr class="form">
+                        <td>
+                            <label for="city">
+                                City 
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                minlength="2"
+                                maxlength="30"
+                                id="city"
+                                name="city"
+                                placeholder="City"
+                                onblur="checkcity()"
+                                oninput="checkcity()"
+                                title="Please enter your city."
+                                required>
+                        </td>
+                        <td><span id="city_text"> </span></td>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="state">
+                                State 
+                            </label>
+                        </td>
+
+                        <td>
+                                <select id="state" onblur="checkstate()">
+                                    <option value=""></option>
+                                    <option value="AL">Alabama (AL)</option>
+	                                <option value="AK">Alaska (AK)</option>
+	                                <option value="AZ">Arizona (AZ)</option>
+                                	<option value="AR">Arkansas (AR)</option>
+                                	<option value="CA">California (CA)</option>
+	                                <option value="CO">Colorado (CO)</option>
+                                	<option value="CT">Connecticut (CT)</option>
+                                	<option value="DE">Delaware (DE)</option>
+	                                <option value="DC">District Of Columbia (DC)</option>
+	                                <option value="FL">Florida (FL)</option>
+	                                <option value="GA">Georgia (GA)</option>
+	                                <option value="HI">Hawaii (HI)</option>
+	                                <option value="ID">Idaho (ID)</option>
+	                                <option value="IL">Illinois (IL)</option>
+	                                <option value="IN">Indiana (IN)</option>
+                                	<option value="IA">Iowa (IA)</option>
+                                	<option value="KS">Kansas (KS)</option>
+                                	<option value="KY">Kentucky (KY)</option>
+                                	<option value="LA">Louisiana (LA)</option>
+                                	<option value="ME">Maine (ME)</option>
+                                	<option value="MD">Maryland (MD)</option>
+                                	<option value="MA">Massachusetts (MA)</option>
+                                	<option value="MI">Michigan (MI)</option>
+                                	<option value="MN">Minnesota (MN)</option>
+	                                <option value="MS">Mississippi (MS)</option>
+	                                <option value="MO">Missouri (MO)</option>
+                                	<option value="MT">Montana (MT)</option>
+                                	<option value="NE">Nebraska (NE)</option>
+                                	<option value="NV">Nevada (NV)</option>
+                                	<option value="NH">New Hampshire (NH)</option>
+                                	<option value="NJ">New Jersey (NJ)</option>
+	                                <option value="NM">New Mexico (NM)</option>
+                                	<option value="NY">New York (NY)</option>
+	                                <option value="NC">North Carolina (NC)</option>
+	                                <option value="ND">North Dakota (ND)</option>
+	                                <option value="OH">Ohio (OH)</option>
+	                                <option value="OK">Oklahoma (OK)</option>
+                                	<option value="OR">Oregon (OR)</option>
+                                	<option value="PA">Pennsylvania (PA)</option>
+                                	<option value="RI">Rhode Island (RI)</option>
+                                	<option value="SC">South Carolina (SC)</option>
+                                	<option value="SD">South Dakota (SD)</option>
+                                	<option value="TN">Tennessee (TN)</option>
+	                                <option value="TX">Texas (TX)</option>
+                                	<option value="UT">Utah (UT)</option>
+                                	<option value="VT">Vermont</option>
+                                	<option value="VA">Virginia</option>
+                                	<option value="WA">Washington</option>
+                                	<option value="WV">West Virginia</option>
+                                	<option value="WI">Wisconsin</option>
+                                	<option value="WY">Wyoming</option>
+                                    <option value="PR">Puerto Rico (PR)</option>
+                                    <!-- list coming from https://www.freeformatter.com/usa-state-list-html-select.html -->
+                                </select>
+                        </datalist>
+                        <td><span id="state_message"></span></td>
+                    </td>
+
+                    <td>
+                        <label for="zipcode">
+                            Zip Code 
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="text"
+                            minlength="5"
+                            maxlength="10"
+                            id="zipcode"
+                            placeholder="12345"
+                            onblur="checkzip()"
+                            oninput="checkzip()"
+                            title="Please enter your zip code."
+                            name="zipcode">
+                    </td>
+                    </td><span id="zipcode_message"> </span></td>
+                </tr>
+            </div>
+
+            <div id="buttons">
+
+                <tr class="form">
+                    <th class="form" colspan="3">
+                        Requested Information 
+                    </th>
+                </tr>
+
+                <tr class="form">
+                    <td>
+                        <label for="options">
+                             Do you or your family have:
+                        </label>
+                    </td>
+
+                    <td>
+                        <span id="history"> </span>
+                        <input type="checkbox"
+                            id="diabetes"
+                            name="diabetes"
+                            value="diabetes">
+
+                        <label for="diabetes">
+                            Diabetes
+                        </label>
+                        <br> 
+
+                        <input type="checkbox" 
+                            id="hypertension"
+                            name="hypertension" 
+                            value="Hypertension">
+
+                        <label for="hypertension">
+                            Hypertension
+                        </label>
+                        <br>
+
+                        <input type="checkbox" 
+                            id="heartdisease"
+                            name="heartdisease" 
+                            value="HeartDisease">
+
+                        <label for="heartdisease">
+                            Heart Disease
+                        </label>
+                        <br>
+
+                        <input type="checkbox" 
+                            id="asthma"
+                            name="asthma" 
+                            value="Asthma">
+
+                        <label for="asthma">
+                            Asthma 
+                        </label>
+                        <br>
+
+                        <input type="checkbox" 
+                            id="thyroid"
+                            name="thyroid" 
+                            value="ThyroidDisease">
+
+                        <label for="thyroid">
+                            Thyroid Disease
+                        </label>
+                        <br>
+
+                    </td>
+                </tr>
+
+                <tr class="form">
+                     <td>
+                        <label for="gender">
+                            Enter your gender identity.
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="radio" 
+                            id="female" 
+                            name="gender"
+                            value="Female">
+
+                        <label for="female">
+                            Female
+                        </label>
+                        <br>
+
+                        <input type="radio" 
+                            id="male" 
+                            name="gender"
+                            value="Male">
+
+                        <label for="male">
+                            Male
+                        </label>
+                        <br>
+
+                        <input type="radio" 
+                            id="nonbinary" 
+                            name="gender"
+                            value="Nonbinary">
+
+                        <label for="nonbinary">
+                            Nonbinary 
+                        </label>
+                        <br>
+
+                        <input type="radio" 
+                            id="other" 
+                            name="gender"
+                            value="Other">
+
+                        <label for="other">
+                            Other 
+                        </label>
+                        <br>
+                    </td>
+                </tr>
+
+                <tr class="form">
+                    <td>
+                        <label for="vaccination"> 
+                            Have you been vaccinated?
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="radio" 
+                            id="vacyes" 
+                            name="vacyes"
+                            value="vacyes">
+
+                        <label for="vacyes">
+                            Yes
+                        </label>
+                        <br>
+
+                        <input type="radio" 
+                            id="vacno" 
+                            name="vacno"
+                            value="vacno">
+
+                        <label for="vacno">
+                            No 
+                        </label>
+                    </td>
+                </tr>
+
+                <tr class="form">
+                    <td>
+                        <label for="insurance">
+                            Do you have insurance? 
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="radio" 
+                            id="insyes" 
+                            name="insyes"
+                            value="insyes">
+
+                        <label for="insyes">
+                            Yes 
+                        </label>
+                        <br>
+
+                        <input type="radio" 
+                            id="insno" 
+                            name="insno"
+                            value="insno">
+
+                        <label for="insno">
+                            No 
+                        </label>
+                    </td>
+                </tr>
+                <tr class="form">
+                    <td>
+                        <label for="slide">
+                            On a scale of 1-10, how do you feel?
+                        </label>
+                    </td>
+
+                    <td>
+                        <style>
+                            .slidecontainer {
+                                width: 100%;
+                                            }
+
+                            .slider {
+                                -webkit-appearance: none;
+                                width: 100%;
+                                height: 15px;
+                                border-radius: 5px;
+                                background: Snow;
+                                outline: none;
+                                opacity: 0.7;
+                                -webkit-transition: .2s;
+                                transition: opacity .2s;
+                                        }
+
+                            .slider:hover {
+                                opacity: 1;
+                                            }
+
+                            .slider::-webkit-slider-thumb {
+                                -webkit-appearance: none;
+                                appearance: none;
+                                width: 25px;
+                                height: 25px;
+                                border-radius: 50%;
+                                background: LightSkyBlue;
+                                cursor: pointer;
+                                                        }
+
+                            .slider::-moz-range-thumb {
+                                width: 25px;
+                                height: 25px;
+                                border-radius: 50%;
+                                background: LightSkyBlue;
+                                cursor: pointer;
+                                                    }
+                            </style>
+                            <input type="range" 
+                                min="1" 
+                                max="10" 
+                                value="5" 
+                                class="slider" 
+                                id="scalefeel">
+                             <p style="color:MidnightBlue">Value: 
+                                <span id="feeling">
+                                </span></p>
+
+                            <script>
+                                var slider = document.getElementById("scalefeel");
+                                var output = document.getElementById("feeling");
+                                output.innerHTML = slider.value;
+
+                                slider.oninput = function() {
+                                output.innerHTML = this.value;
+                                        }
+                            </script>
+                        </td>
+                    </tr>
+
+                        <!-- still using w3 as an outline -->
+
+                    <tr class="form">
+                        <td>
+                            <label for="symptoms"> 
+                                Please describe your current symptoms.
+                            </label>
+                        </td>
+                        <td>
+                            <textarea name="symptoms" 
+                                rows="3"
+                                cols="50"
+                                title="Please list your symptoms."
+                                placeholder="Please list symptoms">
+                                </textarea>
+                                <span id="symptom_text"> </span>
+                        </td>
+                    </tr>
+                </div>
+
+                <div id="logininfo">
+                    <tr class="form">
+                        <th class="form" colspan="3">
+                            Create an Account
+                        </th>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="username">
+                                Username 
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="text"
+                                size="20"
+                                minlength="5"
+                                maxlength="30"
+                                pattern="[A-Z^a-z^0-9]{2,}"
+                                id="username"
+                                name="username"
+                                onblur="checkuser()"
+                                oninput="checkuser()"
+                                placeholder="(Required)"
+                                required
+                                title="Username must be 5 characters long, include only letters and numbers.">
+                            <td><span id="username_message"></span></td>
+                        </td>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="password">
+                                Password 
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="password"
+                                size="15"
+                                minlength="8"
+                                maxlength="20"
+                                id="password1"
+                                name="password1"
+                                placeholder="(Required)"
+                                oninput="passwordentry()"
+                                onfocus="passwordentry()"
+                                onblur="passwordentry()"
+                                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]){8,}"
+                                title="Password must contain at least one number and one special character and one uppercase and lowercase letter, and at least 8 or more characters.">
+                            <td><span id="password_text"> </span></td>
+                        </td>
+                    </tr>
+
+                    <tr class="form">
+                        <td>
+                            <label for="repassword">
+                                Re-Enter Your Password
+                            </label>
+                        </td>
+
+                        <td>
+                            <input type="password"
+                                size="15"
+                                minlength="8"
+                                maxlength="20"
+                                id="password2"
+                                name="password2"
+                                placeholder="(Required)"
+                                onfocus="checkpassword2()"
+                                oninput="checkpassword2()"
+                                onblur="checkpassword2()"
+                                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]){8,}"
+                                title="Please re-enter your password.">
+                        </td>
+                        <td> <span id="password2_text"> </span> </td>
+                    </tr>
+                    
+
+                    <tr class="form">
+                    <td>&nbsp</td>
+                        <td id="password_message1">&nbsp</td>
+                    </tr>
+                    <tr class="form">
+                        <td>&nbsp</td>
+                        <td id="password_message2">&nbsp</td>
+                    </tr>
+                    <tr class="form">
+                        <td>&nbsp</td>
+                        <td id="password_message3">&nbsp</td>
+                    </tr>
+                    <tr class="form">
+                        <td>&nbsp</td>
+                        <td id="password_message4">&nbsp</td>
+                    </tr>
+                    <tr class="form">
+                        <td>&nbsp</td>
+                        <td id="password_message5">&nbsp</td>
+                    </tr>
+
+                    <tr class="form">
+                        <td colspan="4">
+                            <center>
+                                <input type="button" 
+                                    value="Get Data" 
+                                    id="getdata"
+                                    onclick="getdata1()">
+                                
+                                <input type="submit"
+                                    id="submit"
+                                    value="Submit"
+                                    disabled>
+
+                                <input type="button" 
+                                    id="check"
+                                    value="Check your input"
+                                    onclick="checkform()">
+
+                                <input type="reset"
+                                    value="Clear and Start Over">
+                            </center>
+                        </td>
+                    </tr>
+                </div>
+            <table>
+        </form>
+    </div>
+
+    <!-- Show entered data -->
+        <p id="outputformdata"> </p>
+
+    <!-- External JavaScript -->
+        <script src="homework3.js"></script>
+
+    <!-- Today's Date JavaScript -->
+        <script>
+            const d = new Date();
+            let text = d.toLocaleDateString();
+            document.getElementById("today").innerHTML = text;
+        </script>
+    </body>
+</html>
